@@ -1,0 +1,361 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* Paleta de colores para mantener coherencia visual */
+:root {
+    --principal: #0F766E;
+;
+    --oscuro: #0A2A43;
+    --acento: #00C2CB;
+
+    --fondo: #F4F6F9;
+    --texto: #1B2937;
+
+    --pendiente: #FFE8A3;
+    --progreso: #C9DDFF;
+    --completada: #C9F7D8;
+
+    --exito: #28C96A;
+    --error: #FF4D4D;
+
+    --card-bg: #FFFFFF;
+}
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+/* Fondo general */
+body{
+    width: 100%;
+    height: 100vh;
+    background: var(--fondo);
+    color: var(--texto);
+}
+
+/* Contenedor general */
+.contenedor {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Barra de encabezado */
+.contenedor .encabezado {
+    width: 100%;
+    text-align: center;
+    padding: 15px 0;
+    background: var(--principal);
+    box-shadow: 0 0 5px rgba(0, 0, 0, .4);
+}
+
+/* Título principal */
+.contenedor .encabezado h1{
+    font-size: 1.5em;
+    font-weight: 600;
+    color: #FFFFFF;
+}
+
+/* Sección del contenido */
+.contenedor .contenido {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    padding: 0 10px;
+}
+
+/* Contenedor de mensajes */
+.contenedor .contenido .mensajes{
+    width: 100%;
+    text-align: center;
+    padding: 10px 0;
+}
+
+/* Texto de mensajes */
+.contenedor .contenido .mensajes p{
+    font-size: .9em;
+    font-weight: bold;
+    color: var(--texto);
+}
+
+/* Mensajes de éxito y error */
+.contenedor .contenido .mensajes p.exito{
+    color: var(--exito);
+}
+
+.contenedor .contenido .mensajes p.error{
+    color: var(--error);
+}
+
+/* Contenedor del formulario */
+.contenedor .contenido .formulario{
+    width: clamp(300px, 60%, 500px);
+    background: var(--card-bg);
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    padding: 10px 0;
+    border-radius: 10px;
+    box-shadow: 0 0 8px rgba(0, 0, 0, .15);
+}
+
+/* Título del formulario */
+.contenedor .contenido .formulario h3{
+    font-size: 1em;
+    font-weight: 600;
+    text-align: center;
+    color: var(--oscuro);
+}
+
+/* Formulario */
+.contenedor .contenido .formulario #formTarea {
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    width: 100%;
+}
+
+/* Etiquetas */
+.contenedor .contenido .formulario #formTarea label{
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 5px 10px;
+    color: var(--texto);
+}
+
+/* Campos de texto */
+.contenedor .contenido .formulario #formTarea input{
+    width: 100%;
+    padding: 8px;
+    border-radius: 20px;
+    border: 1px solid #CFD7E3;
+    font-size: .85em;
+    background: #FFFFFF;
+    color: var(--texto);
+    transition: 300ms ease;
+}
+
+.contenedor .contenido .formulario #formTarea input:hover{
+    scale: 1.01;
+}
+
+/* Dropdown */
+.contenedor .contenido .formulario #formTarea #estadoInput{
+    width: 100%;
+    padding: 8px;
+    border-radius: 20px;
+    border: 1px solid #CFD7E3;
+    background: #FFFFFF;
+    font-size: .85em;
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml;utf8,<svg fill='black' height='20' viewBox='0 0 24 24' width='20'><path d='M7 10l5 5 5-5z'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    transition: 300ms ease;
+}
+
+.contenedor .contenido .formulario #formTarea #estadoInput:hover{
+    scale: 1.01;
+}
+
+/* Botón del formulario */
+.contenedor .contenido .formulario #formTarea button{
+    width: 40%;
+    margin: 0 auto;
+    padding: 6px;
+    border: none;
+    border-radius: 10px;
+    background: var(--principal);
+    color: white;
+    font-size: .9em;
+    cursor: pointer;
+    transition: 300ms ease;
+}
+
+.contenedor .contenido .formulario #formTarea button:hover{
+    background: var(--oscuro);
+    scale: 1.03;
+}
+
+/* Barra de filtros */
+.contenedor .contenido .filtro {
+    width: clamp(300px, 60%, 500px);
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+}
+
+/* Botones de filtro */
+.contenedor .contenido .filtro .btnFiltro {
+    padding: 6px;
+    font-size: .82em;
+    background: var(--card-bg);
+    border: 1px solid #D1D7E0;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 300ms ease;
+    color: var(--texto);
+}
+
+.contenedor .contenido .filtro .btnFiltro:hover {
+    background: var(--principal);
+    color: #FFF;
+}
+
+.contenedor .contenido .filtro .btnFiltro:disabled {
+    background: var(--principal);
+    color: white;
+}
+
+/* Lista de tareas */
+.contenedor .contenido .listaTareas {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.2rem;
+    padding: 10px;
+}
+
+/* Tarjeta de tarea */
+.contenedor .contenido .listaTareas .itemTarea {
+    width: 250px;
+    padding: 10px;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: .6rem;
+    text-align: center;
+    cursor: pointer;
+    color: var(--texto);
+    box-shadow: 5px 5px 8px rgba(0,0,0,.2);
+    transition: 300ms ease;
+}
+
+/* Colores por estado */
+.itemTarea.pendiente { background: var(--pendiente); }
+.itemTarea.progreso { background: var(--progreso); }
+.itemTarea.completada { background: var(--completada); }
+
+/* Hover */
+.itemTarea:hover{
+    scale: 1.02;
+}
+
+/* Títulos de tareas */
+.itemTarea h4{
+    font-size: 1.2em;
+    font-weight: 600;
+    color: var(--oscuro);
+}
+
+/* Texto de tarea */
+.itemTarea p{
+    font-size: .9em;
+    color: var(--texto);
+}
+
+/* Botones de acciones */
+.itemTarea .acciones {
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+}
+
+.itemTarea .acciones button{
+    padding: 8px 6px;
+    background: #FFFFFF;
+    border-radius: 10px;
+    border: 1px solid #CFD7E3;
+    cursor: pointer;
+    font-size: .8em;
+    color: var(--texto);
+    transition: 300ms ease;
+}
+
+.itemTarea .acciones button:hover{
+    background: var(--principal);
+    color: white;
+}
+
+/* Detalle de tarea */
+.contenedor .contenido .detalleTarea {
+    width: 250px;
+    padding: 10px;
+}
+
+.detalleTarea .detalle {
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+}
+
+.detalleTarea .detalle h3 {
+    font-size: 1.2em;
+    color: var(--oscuro);
+}
+
+.detalleTarea .detalle p{
+    font-size: .9em;
+    color: var(--texto);
+}
+
+.detalleTarea .detalle strong{
+    color: var(--oscuro);
+}
+
+/* Botones del detalle */
+.detalleTarea .detalle .btns {
+    display: flex;
+    justify-content: space-between;
+}
+
+.detalleTarea .detalle .btns button{
+    padding: 6px;
+    background: var(--principal);
+    border-radius: 8px;
+    border: none;
+    color: white;
+    cursor: pointer;
+    transition: 300ms ease;
+}
+
+.detalleTarea .detalle .btns button:hover{
+    background: var(--oscuro);
+    scale: 1.02;
+}
+
+/* Diseño responsivo */
+@media (max-width: 768px){
+    .formulario,
+    .filtro,
+    .detalleTarea { width: 90%; }
+
+    .listaTareas .itemTarea { width: 90%; }
+
+    .formulario #formTarea label { flex-direction: column; align-items: flex-start; }
+}
+
+@media (max-width: 480px){
+    .encabezado h1 { font-size: 1.2em; }
+
+    .filtro { flex-direction: column; gap: .5rem; width: 95%; }
+    .btnFiltro { width: 100%; }
+
+    .itemTarea { width: 95%; }
+
+    .detalleTarea .btns { flex-direction: column; gap: .4rem; }
+    .detalleTarea .btns button { width: 100%; }
+}
+
+@media (min-width: 1280px){
+    .contenido { max-width: 1200px; margin: 0 auto; }
+    .itemTarea { width: 280px; }
+}
